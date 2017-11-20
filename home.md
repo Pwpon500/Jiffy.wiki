@@ -11,3 +11,4 @@ On host:
 
 External:
 * Chef server with organization and user created
+* Provisioning group created with the proper knife-acl permissions (used for Terraform's validator-less bootstrapping): `knife acl add group provisioners containers clients create`
