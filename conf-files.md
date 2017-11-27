@@ -1,1 +1,0 @@
-# Jiffy Configuration File Format
