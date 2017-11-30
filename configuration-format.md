@@ -30,6 +30,7 @@ pool: drive1
 network:
     mode: bridge
     bridge: vmbr100
+    id: vmbr100
 ```
 
 ## Node Configuration
@@ -51,4 +52,26 @@ interfaces:
 
 ## Argument Reference
 The following arguments are supported:
-* 
+* name (string) - (Required) Name of node to be created
+* pass_hash (string) - (Required) - Hash of desired node password. Can be generated using the [openssl command](https://unix.stackexchange.com/questions/81240/manually-generate-password-for-etc-shadow)
+* flavor (string) - (Optional) Flavor of node to be created (defaults to `generic`)
+* global_conf (string) - (Optional) Path to global configuration if global configuration is not at `/etc/jiffy/jiffy.yml`
+* memory (integer) - (Optional) Size of memory in MB (defaults to 1024)
+* vcpu (integer) - (Optional) Number of cores to grant the virtual machine (defaults to 1)
+* pool (string) - (Optional) Storage pool for virtual machine image (defaults to default libvirt storage pool)
+* interfaces (list) - (Optional) List of interfaces to configure (defaults to eth0 using dhcp)
+  * interface name (string) - (Required) Name of interface
+    * proto (string) - (Required) Protocol of network interface (dhcp/static)
+    * addr (string) - (Optional) IPv4 address of interface
+    * netmask (string) - (Optional) Netmask on interface
+    * gateway (string) - (Optional) Gateway for interface
+* network (list) - (Optional) Network for virtual machine to run in (defaults to nat on 192.168.0.0/24)
+  * id (string) - (Required) Unique identifier for network
+  * mode (string) - (Optional) Type of network (nat/route/bridge) (defaults to nat)
+  * bridge (string) - (Optional) Name of predefined bridge to use. Required for bridge network mode
+  * addresses (string) - (Optional) Prefix for addresses to distribute to virtual machines (defaults to 192.168.0.0/24)
+* image (list) - (Required) Image to build virtual machines off of
+  * id (string) - (Required) Unique ID for this base image
+  * location (string) - (Required) Absolute location of virtual machine image
+  * user (string) - (Required) User with sudo privileges to use to log in
+  * password (string) - (Required) Password for user
