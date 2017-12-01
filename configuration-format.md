@@ -55,7 +55,7 @@ The following arguments are supported:
 * name (string) - (Required) Name of node to be created
 * pass_hash (string) - (Required) - Hash of desired node password. Can be generated using the [openssl command](https://unix.stackexchange.com/questions/81240/manually-generate-password-for-etc-shadow)
 * flavor (string) - (Optional) Flavor of node to be created (defaults to `generic`)
-* global_conf (string) - (Optional) Path to global configuration if global configuration is not at `/etc/jiffy/jiffy.yml`
+* global_conf (string) - (Optional) Path to global configuration (defaults to /etc/jiffy/jiffy.yml)
 * memory (integer) - (Optional) Size of memory in MB (defaults to 1024)
 * vcpu (integer) - (Optional) Number of cores to grant the virtual machine (defaults to 1)
 * pool (string) - (Optional) Storage pool for virtual machine image (defaults to default libvirt storage pool)
@@ -75,3 +75,10 @@ The following arguments are supported:
   * location (string) - (Required) Absolute location of virtual machine image
   * user (string) - (Required) User with sudo privileges to use to log in
   * password (string) - (Required) Password for user
+* chef (list) - (Optional) Settings for chef server. Required for any image flavor other than generic.
+  * server (string) - (Required) URL for Chef server
+  * user_name (string) - (Required) Name of user to use to bootstrap virtual machines
+  * user_key (string) - (Required) Absolute path to key for Chef user
+  * ssl_verify (boolean) - (Optional) Verify the server's ssl certificate (defaults to true)
+  * recreate_client (boolean) - (Optional) Delete any existing nodes with conflicting names before running chef-client (defaults to false)
+  * run_list (list) - (Required) List of all recipes to run (cookbook::recipe)
