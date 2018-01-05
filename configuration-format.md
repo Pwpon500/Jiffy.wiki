@@ -9,6 +9,7 @@ The defaults for nodes in Jiffy are stored in `data/conf/def_conf.yml` These hol
 By default, the global configuration for Jiffy should be stored in `/etc/jiffy/jiffy.yml` This should hold configuration options that will be generally common across all your nodes. Keep in mind these do not have to be common across all your nodes since you can override any global options in the node configuration. Here is an example of a global configuration:
 ``` yaml
 chef:
+    enabled: true
     server: https://example.com/organizations/jiffy
     user_name: jiffy
     user_key: /opt/terraform/chef/jiffy.pem
@@ -76,6 +77,7 @@ The following arguments are supported:
   * user (string) - (Required) User with sudo privileges to use to log in
   * password (string) - (Required) Password for user
 * chef (list) - (Optional) Settings for chef server. Required for any image flavor other than generic.
+  * enabled (boolean) - (Optional) Whether or not Chef is enabled (defaults to false)
   * server (string) - (Required) URL for Chef server
   * user_name (string) - (Required) Name of user to use to bootstrap virtual machines
   * user_key (string) - (Required) Absolute path to key for Chef user
