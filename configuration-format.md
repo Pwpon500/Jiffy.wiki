@@ -84,3 +84,4 @@ The following arguments are supported:
   * ssl_verify (boolean) - (Optional) Verify the server's ssl certificate (defaults to true)
   * recreate_client (boolean) - (Optional) Delete any existing nodes with conflicting names before running chef-client (defaults to false)
   * run_list (list) - (Required) List of all recipes to run (cookbook::recipe)
+
