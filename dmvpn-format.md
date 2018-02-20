@@ -15,6 +15,7 @@ dmvpn:
     addr: 100.127.1.1
     netmask: 255.255.255.0
   gre_key: 1234
+  data_bag_secret: /path/to/secret
 ```
 
 ``` yaml
@@ -35,6 +36,8 @@ dmvpn:
   tunnel:
     addr: 100.127.1.2
     netmask: 255.255.255.0
+  gre_key: 1234
+  data_bag_secret: /path/to/secret
 ```
 
 ## Argument Reference
