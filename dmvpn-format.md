@@ -3,6 +3,10 @@ Jiffy can configure both DMVPN hubs and clients. Below are YAML examples for eac
 ``` yaml
 flavor: dmvpn-hub
 
+chef:
+  validator_name: jiffy-validator
+  validator_location: /etc/jiffy/jiffy-validator.pem
+
 dmvpn:
   routes:
     - - 192.168.168.0/24
@@ -15,6 +19,10 @@ dmvpn:
 
 ``` yaml
 flavor: dmvpn-client
+
+chef:
+  validator_name: jiffy-validator
+  validator_location: /etc/jiffy/jiffy-validator.pem
 
 dmvpn:
   is_cisco: false
