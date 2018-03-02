@@ -4,6 +4,7 @@ Steps to prepare new VMs:
 * Install curl and bash
 * Install openssh-server, enable it, and enable root login
 * Run this script to install chef on alpine:
+
 ``` bash
 apk update && \
   apk add \
