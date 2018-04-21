@@ -11,6 +11,7 @@ On host:
 * Terraform
 * [Terraform libvirt provider](https://github.com/pwpon500/terraform-provider-libvirt)
 * Libvirt v1.2.14+
+* [Base VM images](/preparing-vms)
 
 External:
 

@@ -26,7 +26,7 @@ webserver:
 
 ## Argument Reference
 
-The following arguments are supported for the `dmvpn` section:
+The following arguments are supported for the `webserver` section:
 
 * upstream_bag (String) - (Optional) data bag containing upstream item (defaults to `srv_upstreams`)
 * upstream_item (String) - (Required) name of data bag item containing upstream hosts

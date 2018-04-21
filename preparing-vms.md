@@ -1,4 +1,9 @@
-Steps to prepare new VMs:
+# Preparing VMs for Jiffy
+
+Jiffy requires that base VM images be created so that Jiffy can then turn them into its specific VM flavors.
+
+## Steps to prepare new VMs
+
 * Install qemu-guest-agent and enable it
   * On alpine, change the init.d entry for qemu-guest-agent to use /dev/vport1p1
 * Install curl and bash
