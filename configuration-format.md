@@ -7,6 +7,7 @@ The defaults for nodes in Jiffy are stored in `data/conf/def_conf.yml` These hol
 ## Global Configuration
 
 By default, the global configuration for Jiffy should be stored in `/etc/jiffy/jiffy.yml` This should hold configuration options that will be generally common across all your nodes. Keep in mind these do not have to be common across all your nodes since you can override any global options in the node configuration. Here is an example of a global configuration:
+
 ``` yaml
 chef:
     enabled: true
@@ -37,6 +38,7 @@ network:
 ## Node Configuration
 
 The node configuration file has the highest priority, so the settings in the node configuration can override any other settings. this file should be in your working directory so that you can call Jiffy directly on the file without any directories predicating it. For example, `jiffy create node_conf.yml` is correct while `jiffy create directory/node_conf.yml` is not. Here is an example of a node configuration:
+
 ``` yaml
 name: jiffy-test
 flavor: generic
@@ -52,7 +54,9 @@ interfaces:
 ```
 
 ## Argument Reference
+
 The following arguments are supported:
+
 * name (string) - (Required) Name of node to be created
 * pass_hash (string) - (Required) - Hash of desired node password. Can be generated using the [openssl command](https://unix.stackexchange.com/questions/81240/manually-generate-password-for-etc-shadow)
 * flavor (string) - (Optional) Flavor of node to be created (defaults to `generic`)
