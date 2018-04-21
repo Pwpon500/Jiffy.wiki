@@ -29,7 +29,6 @@ apk update && \
     knife-supermarket \
     io-console && \
   apk del \
-    bash \
     libffi-dev \
     perl \
     build-base && \
