@@ -12,7 +12,7 @@ The webserver cookbook uses a data bag item to get a list of upstreams to load b
 
 # Load Balancer
 
-Jiffy configures load balancers using nginx as a reverse proxy and keepalived to provided high availability. Below is an example of a webserver configuration:
+Jiffy configures load balancers using nginx as a reverse proxy and keepalived to provided high availability. Below is an example of a load balancer configuration:
 
 ``` yaml
 flavor: load-balancer
@@ -25,6 +25,21 @@ webserver:
     vip: 172.30.100.62
     master: true
     server_name: example.com
+    auth_pass: testpass
+```
+
+# Webserver
+
+Jiffy also configures static webservers using nginx and keepalived. Below is an example of a webserver configuration:
+
+``` yaml
+flavor: webserver
+
+webserver:
+    repo: https://gitlab.jiffy.com/website.git
+    vip: 172.30.100.120
+    master: true
+    server_name: jiffy.com
     auth_pass: testpass
 ```
 
